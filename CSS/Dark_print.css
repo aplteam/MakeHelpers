@@ -1,22 +1,31 @@
 /* MarkAPL's default print style sheet (since 12.0) */
-/* Version 1.0 from 2023-12-06 */
+/* Version 1.0.3 from 2024-08-09 */
 
 @page {
     margin: 25mm 20mm 25mm 20mm;
 }
 
+img {
+    max-width: 100%;  /* Never wider than the page */
+}
+
 body  {
-    font-family: "Times New Roman", serif;
-    font-size: 14pt;
+    font-family: Verdana, Arial, "Liberation Sans", sans-serif;
+    font-size: 10pt;
     line-height: 1.2;
 }
 
-h1 {font-size: 170%;}
-h2 {font-size: 110%;}
-h3 {font-size: 110%;}
-h4 {font-size: 105%;}
-h5 {font-size: 100%;}
-h6 {font-size: 95%;}
+h1 {font-size: 150%;}
+h2 {font-size: 124%;}
+h3 {font-size: 124%;}
+h4 {font-size: 116%;}
+h5 {font-size: 108%;}
+h6 {font-size: 100%;}
+
+nav h2 {
+    font-size: 1em;
+}
+
 h1 {margin: 0 0 20pt 0;}
 h2 {margin: 15pt 0 3pt 0;}
 h3 {margin: 10pt 0 0pt 0;}
@@ -97,7 +106,7 @@ li {
 }
 
 ul > li, ol > li {
-    margin: 0 0 0 15pt;
+    margin-left: 15pt;
 }
 
 li ul {
@@ -129,6 +138,14 @@ ol {
     margin-top: 0;
 }
 
+/* Two lists that follow each other directly get a gap, so they do not look like one */
+ul + ul,
+ul + ol,
+ol + ul,
+ol + ol {
+    margin-top: 6pt;
+}
+
 pre {
     padding: 3pt 6pt;
     margin: 5pt 0;
@@ -138,7 +155,7 @@ pre {
     display: block;
     font-family: APLFont, monospace;
     page-break-inside: avoid;
-    overflow: hidden;
+    overflow-wrap: anywhere;
     line-height: 1;
 }
 
@@ -152,16 +169,26 @@ pre code {
      overflow: hidden;
 }
 
+mark {
+    background-color: transparent;
+    font-weight: bold;
+    font-style: italic;
+}
+
 code {
     font-family: APLFont, monospace;
     line-height: 1.2;
-    font-size: 12pt;
-    color: #950000;
+    font-size: 1em;
+    color: black;
     padding: 0 2pt;
     border: 1pt solid silver;
     white-space: nowrap;
     margin: 0 0.2em 0 0.2em;
     border-radius: 5px;
+}
+
+nav code {
+    font-size: 0.9em;
 }
 
 table td + td {
@@ -187,7 +214,7 @@ table code {
 table {
     margin: 0.75em 0;
     font-family: APLFont;
-    font-size: 12pt;
+    font-size: 1em;
     padding: 0;
     border: 1pt solid silver;
     border-collapse: collapse;
@@ -213,11 +240,16 @@ blockquote {
     border-left: 5pt solid silver;
     padding-left: 5pt;
     margin: 8pt 3pt 8pt 8pt;
-    margin: 0.5em 0.2em 0.5em 0.5em;
+    margin: calc(0.5em + 3pt) 0.2em 0.5em 0.5em;    /* Top: bottom margin + the 3pt padding-top of a following paragraph */
 }
 
 blockquote p {
     padding: 0 0.25em;
+}
+
+/* Two paragraphs in a blockquote need a gap: the rule above zeroes their top padding */
+blockquote p + p {
+    padding-top: 3pt;
 }
 
 nav {
@@ -296,17 +328,17 @@ label {
     padding-left: 10pt;
 }
 
-a.external_link::before {content: " 🔗 ";}
-a.bookmark_link::before {content: " ➯";}
+a.external_link::before {content: " 🔗\FE0E\0020";}   /* VS15 forces the monochrome glyph so it prints black */
+a.bookmark_link::before {content: " ➯ ";}
 
-a.mailto_link::before {content:" ✉"}
+a.mailto_link::before {content:" ✉ "}
 
 nav a.bookmark_link {font-style: normal;}
 
 nav p {
     margin-left: 10pt;
     font-weight: bold;
-    font-size: 9pt;
+    font-size: 0.85em;
 }
 
 nav a {font-style: normal;}
@@ -326,6 +358,8 @@ div#footnotes_div {page-break-inside: avoid;}
 
 
 /* User classes */
+
+.no_print {display: none;}
 
 .hide {display: none;}
 
@@ -351,6 +385,14 @@ div#footnotes_div {page-break-inside: avoid;}
 
 .page_break_before {page-break-before: always;}
 
+/* Named page: an element with this class is printed on a page of its own in landscape. */
+/* "page" applies to block-level boxes only, so an image is made a block.               */
+@page landscape {size: landscape;}
+
+.landscape {page: landscape;}
+
+img.landscape {display: block;}
+
 
 /* LeanPub extensions */
 
@@ -360,7 +402,7 @@ div.leanpub {
     display: grid;
     grid-template-columns: auto 1fr;
     grid-gap: 10pt;
-    align-items: top;
+    align-items: center;   /* vertically centre the icon with the adjacent text */
 }
 
 div.leanpub_A {
@@ -421,7 +463,13 @@ div.leanpub img {
 }
 
 span.leanpub_code {
-    font-weight: bold;
+    font-family: APLFont, monospace;
+    font-weight: normal;
+    color: black;
+    padding: 0 2pt;
+    border: 1pt solid silver;
+    border-radius: 5px;
+    white-space: nowrap;
 }
 
 div.leanpub p {
@@ -486,6 +534,10 @@ summary {
     display: block;
 }
 
+summary::before {
+    content: "\25BE  ";   /* leading down-triangle: collapsibles are printed expanded */
+}
+
 div.collapsible {
         border: 1pt solid silver;
         padding: 0.5em;
@@ -500,27 +552,34 @@ div.collapsible table {
         margin-block-end: 0.1em;
 }
 
-ul.checkboxes {
-    list-style: none;
-    margin-left: -2rem;
-    padding-left: 0;
-}
-
 li {
-    padding-left: 1rem;
+    padding-left: 0;
     text-indent: 0;
 }
 
-ul.checkboxes > li::before {content: "☐ ";}
-ul.checkboxes > li.checked::before {content: "☒ ";}
+/* A check box takes the place of the bullet, so its text lines up with that of an ordinary item */
+li.checkbox {
+    list-style: none;
+}
+
+li.checkbox::before {
+    content: "☐";
+    display: inline-block;
+    width: 1.3em;
+    margin-left: -1.3em;
+}
+
+li.checkbox.checked::before {
+    content: "☒";
+}
 
 pre > button {display: none;}
 
 #toc-toggle {display: none;}
+#toc-list {display: block !important;}  /* beat a collapsed screen state's inline display:none */
 
 #main_nav h2 {
     margin: 0;
     padding: 0.5em 1em;
     border-bottom: 1pt solid silver;
-}
 }

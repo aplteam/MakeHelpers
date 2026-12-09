@@ -1,11 +1,15 @@
- Make flag;M;C;path;zipFilename;res;version;parms;cfg
+ Make flag;M;C;path;zipFilename;res;version;parms;cfg;F;list
  :If flag
      M←##.MakeHelpers
      C←##.CiderConfig
+     F←M.FilesAndDirs
      M.CommTools.Pause'>>> Note that this function uses #.MakeHelpers.MakeHelpers, NOT ⎕se.MakeHelpers!'
      path←C.HOME,'/',C.CIDER.distributionFolder
      parms←⎕SE.Tatin.CreateBuildParms C.HOME
      parms.targetPath←path
+     M.RecreateFolder C.HOME,'/CSS'
+     list←F.ListFiles2 #.MakeHelpers.MakeHelpers.MarkAPL.##.TatinVars.GetFullPath2AssetsFolder,'*.css'
+     list M.CopyTo C.HOME,'/CSS/'
      :If ⎕NULL≡cfg←M.EditPackageConfigFile ##.MakeHelpers.TatinVars
          ⍞←'Cancelled by user' ⋄ →0
      :Else

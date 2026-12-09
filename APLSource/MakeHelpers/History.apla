@@ -1,4 +1,6 @@
 (
+ '* 0.24.0 from 2026-12-09'
+ '  * Packages updated, particularly MarkAPL'
  '* 0.23.1 from 2026-07-19'
  '  * Somehow the required function RemoveBuildNumber managed to disappear.'
  '* 0.23.0 from 2026-07-19'
